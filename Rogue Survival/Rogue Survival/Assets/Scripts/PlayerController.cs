@@ -1,16 +1,18 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
 
+// The list of animation states for the player
+public enum AnimState
+{
+	IDLE,
+	MOVE,
+	ATTACK,
+	DAMAGE,
+	DEATH
+}
+
 public class PlayerController : MonoBehaviour
 {
-	// The list of animation states for the player
-	private enum PlayerState
-	{
-		IDLE,
-		MOVE,
-		ATTACK
-	}
-
 	// The name of the move action
 	private const string MOVE_ACTION = "Move";
 
@@ -20,11 +22,17 @@ public class PlayerController : MonoBehaviour
 	// The name of the Attack animation parameter
 	private const string ATTACK_ANIM_PARAMETER = "Attack";
 
+	// The name of hte Damage animation parameter
+	private const string DAMAGE_ANIM_PARAMETER = "Damage";
+
+	// The name of the Death animation parameter
+	private const string DEATH_ANIM_PARAMETER = "Death";
+
 	// The mediator for the game
 	[SerializeField]
 	private GameMediator mediator;
 
-	// The sprite renderer for the player
+	// The SpriteRenderer for the player
 	[SerializeField]
 	private SpriteRenderer spriteRenderer;
 
@@ -43,6 +51,15 @@ public class PlayerController : MonoBehaviour
 	// The stats for the player
 	public static PlayerData Stats;
 
+	// The current cell coordinates
+	public Vector2Int Cell
+	{
+		get
+		{
+			return cellPosition;
+		}
+	}
+
 	// The controller for the board
 	private BoardController board;
 
@@ -53,7 +70,7 @@ public class PlayerController : MonoBehaviour
 	private InputAction moveAction;
 
 	// The animation state the player is currently in
-	private PlayerState state = PlayerState.IDLE;
+	private AnimState state = AnimState.IDLE;
 
 	// Start is called once before the first execution of Update after the MonoBehaviour is created
 	void Start ( )
@@ -68,16 +85,16 @@ public class PlayerController : MonoBehaviour
 		// Check the current state
 		switch ( state )
 		{
-			case PlayerState.IDLE:
+			case AnimState.IDLE:
 				// Check for on key down
-				if ( mediator.IsGameRunning && moveAction.WasPressedThisFrame ( ) )
+				if ( mediator.IsGameRunning && mediator.Turn.IsPlayerTurn && moveAction.WasPressedThisFrame ( ) )
 				{
 					// Move the player
 					Move ( moveAction.ReadValue<Vector2> ( ) );
 				}
 				break;
 
-			case PlayerState.MOVE:
+			case AnimState.MOVE:
 				// Move the player toward the cell
 				AnimateMove ( );
 				break;
@@ -94,14 +111,58 @@ public class PlayerController : MonoBehaviour
 		MoveToCell ( cell, true );
 	}
 
+	// TakeDamage is called when the player is attacked by an enemy
+	public void TakeDamage ( int damage )
+	{
+		// Check if damage is greater than defense
+		if ( damage > Stats.Defense )
+		{
+			// Subtract damage
+			Stats.CurrentHealth -= damage - Stats.Defense;
+		}
+
+		// Mark the player is taking damage
+		state = AnimState.DAMAGE;
+
+		// Play the damage animation
+		animator.SetTrigger ( DAMAGE_ANIM_PARAMETER );
+	}
+
 	// OnAttackComplete is called when the attack animation completes
 	public void OnAttackComplete ( )
 	{
 		// Reset the player state
-		state = PlayerState.IDLE;
+		state = AnimState.IDLE;
 
 		// End the player's current turn
 		EndTurn ( );
+	}
+
+	// OnDamageComplete is called when the damage animation completes
+	public void OnDamageComplete ( )
+	{
+		// Check remaining health
+		CheckHealth ( );
+
+		// Check if still alive
+		if ( state != AnimState.DEATH )
+		{
+			// Reset the player state
+			state = AnimState.IDLE;
+		}
+	}
+
+	// OnDeathComplete is called when the death animation completes
+	public void OnDeathComplete ( )
+	{
+		// Mark the game as over
+		mediator.Turn.IsGameOver = true;
+
+		// End the turn
+		mediator.Turn.Tick ( );
+
+		// Delete the player
+		Destroy ( gameObject );
 	}
 
 	// MoveToCell is called to position the player to a given cell
@@ -119,7 +180,7 @@ public class PlayerController : MonoBehaviour
 		else
 		{
 			// Set the player's state to moving
-			state = PlayerState.MOVE;
+			state = AnimState.MOVE;
 
 			// Trigger the walk animation
 			animator.SetBool ( MOVE_ANIM_PARAMETER, true );
@@ -166,7 +227,7 @@ public class PlayerController : MonoBehaviour
 			else
 			{
 				// Mark that the player is attacking the cell object
-				state = PlayerState.ATTACK;
+				state = AnimState.ATTACK;
 
 				// Play the attack animation
 				animator.SetTrigger ( ATTACK_ANIM_PARAMETER );
@@ -187,7 +248,7 @@ public class PlayerController : MonoBehaviour
 		if ( transform.position == targetPosition )
 		{
 			// Mark that the player is no longer moving
-			state = PlayerState.IDLE;
+			state = AnimState.IDLE;
 
 			// End the walk animation
 			animator.SetBool ( MOVE_ANIM_PARAMETER, false );
@@ -228,7 +289,6 @@ public class PlayerController : MonoBehaviour
 
 		// Check for remaining health
 		CheckHealth ( );
-
 	}
 
 	// CheckHealth is called each turn to check if the player still has health
@@ -237,11 +297,11 @@ public class PlayerController : MonoBehaviour
 		// Check for no remaining health
 		if ( Stats.CurrentHealth <= 0 )
 		{
-			// Mark the game as over
-			mediator.Turn.IsGameOver = true;
+			// Mark that the player is dying
+			state = AnimState.DEATH;
 
-			// Delete the player
-			Destroy ( gameObject );
+			// Play the death animation
+			animator.SetTrigger ( DEATH_ANIM_PARAMETER );
 		}
 	}
 
@@ -251,7 +311,11 @@ public class PlayerController : MonoBehaviour
 		// Use up some energy for the move
 		ConsumeEnergy ( );
 
-		// Increment the turn
-		mediator.Turn.Tick ( );
+		// Check if dying
+		if ( state != AnimState.DEATH )
+		{
+			// Increment the turn
+			mediator.Turn.Tick ( );
+		}
 	}
 }

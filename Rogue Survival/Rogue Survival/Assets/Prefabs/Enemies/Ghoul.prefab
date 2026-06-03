@@ -127,4 +127,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 15b6c6506bce81a4b9fd635c4eb2c27f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyObject
+  animator: {fileID: 4146627575790264545}
+  spriteRenderer: {fileID: 1456906576682981270}
   maxHealth: 15
+  attack: 10

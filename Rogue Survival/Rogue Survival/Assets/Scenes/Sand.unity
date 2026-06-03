@@ -295,9 +295,12 @@ MonoBehaviour:
   - {fileID: 1292778943058864447, guid: 0b31b5fdc426da64eb3820ad64875227, type: 3}
   - {fileID: 1292778943058864447, guid: a64f1ec804cd21340bf999663ffb078d, type: 3}
   - {fileID: 1292778943058864447, guid: 251dbc9eec8a5ba47a92da57665baa7d, type: 3}
+  enemyPrefabs: []
   foodCount: 1
   minObstacleCount: 4
   maxObstacleCount: 10
+  minEnemyCount: 0
+  maxEnemyCount: 0
 --- !u!1 &519420028
 GameObject:
   m_ObjectHideFlags: 0
@@ -700,6 +703,7 @@ MonoBehaviour:
   healthText: {fileID: 1672705296}
   energyText: {fileID: 1977997300}
   attackText: {fileID: 1732116364}
+  defenseText: {fileID: 8511562343876275511}
   gameOverContainer: {fileID: 135036854}
   titleText: {fileID: 6484553589818795853}
   retryButton: {fileID: 2057669612}
@@ -1113,6 +1117,26 @@ PrefabInstance:
       propertyPath: m_AnchoredPosition.y
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 5323026359857789668, guid: 9024245a6034d5b46b20587b9fb879ad, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5323026359857789668, guid: 9024245a6034d5b46b20587b9fb879ad, type: 3}
+      propertyPath: m_AnchorMin.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5323026359857789668, guid: 9024245a6034d5b46b20587b9fb879ad, type: 3}
+      propertyPath: m_SizeDelta.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5323026359857789668, guid: 9024245a6034d5b46b20587b9fb879ad, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5323026359857789668, guid: 9024245a6034d5b46b20587b9fb879ad, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 6036258147766732359, guid: 9024245a6034d5b46b20587b9fb879ad, type: 3}
       propertyPath: m_AnchorMax.y
       value: 0
@@ -1242,6 +1266,17 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 9024245a6034d5b46b20587b9fb879ad, type: 3}
+--- !u!114 &8511562343876275511 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 3447405905355455480, guid: 9024245a6034d5b46b20587b9fb879ad, type: 3}
+  m_PrefabInstance: {fileID: 8511562343876275510}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.TextMeshPro::TMPro.TextMeshProUGUI
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0

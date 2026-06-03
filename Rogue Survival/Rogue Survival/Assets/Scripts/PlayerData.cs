@@ -3,7 +3,7 @@ using UnityEngine;
 public class PlayerData
 {
 	// PlayerData is a constructor for the PlayerData class
-	public PlayerData ( int health, int energy, int attack )
+	public PlayerData ( int health, int energy, int attack, int defense )
 	{
 		// Set the health stat
 		MaxHealth = health;
@@ -17,6 +17,9 @@ public class PlayerData
 		// Set the attack stat
 		InitialAttack = attack;
 		Attack = attack;
+
+		// Set the defense stat
+		Defense = defense;
 	}
 
 	// The current amount of health the player has
@@ -55,6 +58,13 @@ public class PlayerData
 
 	// The amount of damage the player applies with an attack
 	public int Attack
+	{
+		get;
+		private set;
+	}
+
+	// The amount of damage the player blocks from incoming attacks
+	public int Defense
 	{
 		get;
 		private set;

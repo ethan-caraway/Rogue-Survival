@@ -1,5 +1,10 @@
+using System.Collections.Generic;
+
 public class TurnController
 {
+	// The index of the player's turn
+	private const int PLAYER_INDEX = -1;
+
 	// A delegate that takes an integer for the current turn as a parameter
 	public delegate void TickHandler ( int turn );
 
@@ -18,14 +23,40 @@ public class TurnController
 	// Event for when the player loses
 	public event System.Action OnGameOver;
 
+	// The list of enemies currently on the board
+	public List<EnemyObject> Enemies = new List<EnemyObject> ( );
+
+	// Whether or not it is currently the player's turn
+	public bool IsPlayerTurn
+	{
+		get
+		{
+			return turnIndex == PLAYER_INDEX;
+		}
+	}
+
 	// The current turn of the game
 	private int currentTurn = 1;
+
+	// The index of the player or enemy whose turn it is
+	// An index of -1 indicates it is the player's turn
+	private int turnIndex = -1;
 
 	// Tick is called to increment the current turn
 	public void Tick ( )
 	{
-		// Increment turn
-		currentTurn++;
+		// Increase the index
+		turnIndex++;
+
+		// Check if any enemies still need to move
+		if ( turnIndex >= Enemies.Count )
+		{
+			// Reset the turn index to start with the player
+			turnIndex = PLAYER_INDEX;
+
+			// Increment turn
+			currentTurn++;
+		}
 
 		// Check for functions subscribed to the event
 		if ( OnTick != null )
@@ -53,12 +84,24 @@ public class TurnController
 			// Reset the turn
 			currentTurn = 1;
 
+			// Reset the index
+			turnIndex = PLAYER_INDEX;
+
+			// Remove all enemies
+			Enemies.Clear ( );
+
 			// Check for functions subscribed to the completion event
 			if ( OnLevelComplete != null )
 			{
 				// Trigger the completion event
 				OnLevelComplete ( );
 			}
+		}
+		// Check if it is the enemies' turn
+		else if ( turnIndex > PLAYER_INDEX && turnIndex < Enemies.Count )
+		{
+			// Begin the next enemy's turn
+			Enemies [ turnIndex ].TakeTurn ( );
 		}
 	}
 }

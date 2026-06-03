@@ -348,6 +348,9 @@ public class BoardController : MonoBehaviour
 
 			// Add new object to the board
 			AddObject ( enemy, coordinates );
+
+			// Register the enemy
+			enemy.RegisterEnemy ( mediator );
 		}
 	}
 }

@@ -35,6 +35,10 @@ public class HudController : MonoBehaviour
 	[SerializeField]
 	private TMP_Text attackText;
 
+	// The text element for displaying the player's defense stat
+	[SerializeField]
+	private TMP_Text defenseText;
+
 	// The UI element containing the game over menu
 	[SerializeField]
 	private GameObject gameOverContainer;
@@ -164,6 +168,9 @@ public class HudController : MonoBehaviour
 
 		// Display the player's current attack
 		attackText.text = PlayerController.Stats.Attack.ToString ( );
+
+		// Display the player's current defense
+		defenseText.text = PlayerController.Stats.Defense.ToString ( );
 	}
 
 	// DisplayGameOver is called to display the game over menu

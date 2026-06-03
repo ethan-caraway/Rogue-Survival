@@ -45,6 +45,15 @@ public class GameMediator : MonoBehaviour
 		private set;
 	}
 
+	// The data for the player
+	public PlayerController Player
+	{
+		get
+		{
+			return player;
+		}
+	}
+
 	// Start is called once before the first execution of Update after the MonoBehaviour is created
 	private void Start ( )
 	{
@@ -77,7 +86,7 @@ public class GameMediator : MonoBehaviour
 	public void ResetRun ( )
 	{
 		// Set default player stats
-		PlayerController.Stats = new PlayerData ( 50, 3, 10 );
+		PlayerController.Stats = new PlayerData ( 50, 3, 10, 5 );
 
 		// Set the current level
 		CurrentLevel = 0;
