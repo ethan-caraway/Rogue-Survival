@@ -30,6 +30,10 @@ public class EnemyObject : CellObject
 	[SerializeField]
 	private int attack;
 
+	// The speed at which the enemy moves
+	[SerializeField]
+	private float moveSpeed;
+
 	// The mediator for the game
 	private GameMediator mediator;
 
@@ -76,6 +80,17 @@ public class EnemyObject : CellObject
 		return false;
 	}
 
+	// Update is called once per frame
+	private void Update ( )
+	{
+		// Check if the enemy is currently moving
+		if ( state == AnimState.MOVE )
+		{
+			// Animate the enemy moving toward the cell
+			AnimateMove ( );
+		}
+	}
+
 	// RegisterEnemy is called to add the enemy to the turn manager's list of enemies
 	public void RegisterEnemy ( GameMediator gameMediator )
 	{
@@ -104,19 +119,42 @@ public class EnemyObject : CellObject
 		{
 			// End the turn with no action
 			EndTurn ( );
+			return;
 		}
 
-		// Get the distance from the player
-		Vector2Int distance = mediator.Player.Cell - coordinates;
+		// Get the offset from the player
+		Vector2Int offset = mediator.Player.Cell - coordinates;
 
 		// Get the absolute distance from the player
-		Vector2Int absDistance = new Vector2Int ( Mathf.Abs ( distance.x ), Mathf.Abs ( distance.y ) );
+		Vector2Int absOffset = new Vector2Int ( Mathf.Abs ( offset.x ), Mathf.Abs ( offset.y ) );
 
 		// Check if the player is in range of an attack
-		if ( ( distance.x == 0 && absDistance.y == 1 ) || ( distance.y == 0 && absDistance.x == 1 ) )
+		if ( ( offset.x == 0 && absOffset.y == 1 ) || ( offset.y == 0 && absOffset.x == 1 ) )
 		{
 			// Attack the player
-			Attack ( distance.x );
+			Attack ( offset.x );
+		}
+		else
+		{
+			// Check if the player is further away on the X axis
+			if ( absOffset.x > absOffset.y )
+			{
+				// Attempt to move on the X axis
+				if ( !TryMoveX ( offset.x ) )
+				{
+					// Attempt to move on the Y axis instead
+					TryMoveY ( offset.y );
+				}
+			}
+			else
+			{
+				// Attempt to move on the Y axis
+				if ( !TryMoveY ( offset.y ) )
+				{
+					// Attempt to move on the X axis instead
+					TryMoveX ( offset.x );
+				}
+			}
 		}
 
 		// Check if no action was taken
@@ -189,12 +227,104 @@ public class EnemyObject : CellObject
 			spriteRenderer.flipX = true;
 		}
 
-
 		// Apply damage to the player
 		mediator.Player.TakeDamage ( attack );
 
 		// Play the attack animation
 		animator.SetTrigger ( ATTACK_ANIM_PARAMETER );
+	}
+
+	// TryMoveX is called to attempt to move the enemy on the X axis
+	private bool TryMoveX ( int xOffset )
+	{
+		// Check for movement to the right
+		if ( xOffset > 0 )
+		{
+			// Attempt to move the enemey to the right
+			return TryMove ( coordinates + Vector2Int.right, true );
+		}
+		else
+		{
+			// Attempt to move the enemey to the left
+			return TryMove ( coordinates + Vector2Int.left, false );
+		}
+	}
+
+	// TryMoveY is called to attempt to move the enemy on the Y axis
+	private bool TryMoveY ( int yOffset )
+	{
+		// Check for movement to the up
+		if ( yOffset > 0 )
+		{
+			// Attempt to move the enemey to the up
+			return TryMove ( coordinates + Vector2Int.up, spriteRenderer.flipX );
+		}
+		else
+		{
+			// Attempt to move the enemey to the down
+			return TryMove ( coordinates + Vector2Int.down, spriteRenderer.flipX );
+		}
+	}
+
+	// TryMove is called to attempt to move the enemy to a target cell
+	private bool TryMove ( Vector2Int cell, bool isFacingRight )
+	{
+		// Get the data for the target cell to move to
+		CellData targetCellData = board.GetCellData ( cell );
+
+		// Check for an object in the cell
+		if ( targetCellData == null || !targetCellData.IsPassable || targetCellData.ContainedObject != null )
+		{
+			// Return that the enemy is not able to move to the target cell
+			return false;
+		}
+
+		// Mark that the enemy is moving
+		state = AnimState.MOVE;
+
+		// Set the enemy to face the direction of movement
+		spriteRenderer.flipX = isFacingRight;
+
+		// Get the data for the enemy's current cell
+		CellData currentCellData = board.GetCellData ( coordinates );
+
+		// Remove the enemy from its current cell
+		currentCellData.ContainedObject = null;
+
+		// Store the coordinates for the target cell
+		coordinates = cell;
+
+		// Assign the enemy to the target cell
+		targetCellData.ContainedObject = this;
+
+		// Play the walk animation
+		animator.SetBool ( MOVE_ANIM_PARAMETER, true );
+
+		// Return that the enemy is able to move to the target cell
+		return true;
+	}
+
+	// AnimateMove is called to animate the enemy walking toward a cell
+	private void AnimateMove ( )
+	{
+		// Get the target position
+		Vector3 targetPosition = board.GetCellPosition ( coordinates );
+
+		// Move the enemy toward the cell
+		transform.position = Vector3.MoveTowards ( transform.position, targetPosition, moveSpeed * Time.deltaTime );
+
+		// Check if the enemy has reached the cell
+		if ( transform.position == targetPosition )
+		{
+			// Mark that the enemy is no longer moving
+			state = AnimState.IDLE;
+
+			// End the walk animation
+			animator.SetBool ( MOVE_ANIM_PARAMETER, false );
+
+			// End the turn after the animation has completed
+			EndTurn ( );
+		}
 	}
 
 	// EndTurn is called to end this enemy's turn

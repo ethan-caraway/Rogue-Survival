@@ -40,7 +40,7 @@ public class TurnController
 
 	// The index of the player or enemy whose turn it is
 	// An index of -1 indicates it is the player's turn
-	private int turnIndex = -1;
+	private int turnIndex = PLAYER_INDEX;
 
 	// Tick is called to increment the current turn
 	public void Tick ( )

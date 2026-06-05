@@ -131,3 +131,4 @@ MonoBehaviour:
   spriteRenderer: {fileID: 1456906576682981270}
   maxHealth: 15
   attack: 10
+  moveSpeed: 1
