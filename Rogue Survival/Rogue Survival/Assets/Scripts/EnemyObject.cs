@@ -22,6 +22,26 @@ public class EnemyObject : CellObject
 	[SerializeField]
 	private SpriteRenderer spriteRenderer;
 
+	// The AudioSource component
+	[SerializeField]
+	private AudioSource audioSource;
+
+	// The component for ordering sprite in the layer based on the position on the board
+	[SerializeField]
+	private CellSpriteOrderInLayer cellSprite;
+
+	// The audio clip for walking
+	[SerializeField]
+	private AudioClip walkAudio;
+
+	// The audio clip for attacking
+	[SerializeField]
+	private AudioClip attackAudio;
+
+	// The audio clip for taking damage
+	[SerializeField]
+	private AudioClip damageAudio;
+
 	// The amount of health the enemey should have
 	[SerializeField]
 	private int maxHealth;
@@ -52,6 +72,9 @@ public class EnemyObject : CellObject
 		// Set the enemy's health
 		currentHealth = maxHealth;
 
+		// Update the order in layer
+		cellSprite.OrderInLayer ( cell );
+
 		// Initialize the cell object
 		base.Init ( boardController, cell );
 	}
@@ -72,6 +95,9 @@ public class EnemyObject : CellObject
 
 		// Mark the enemy as taking damage
 		state = AnimState.DAMAGE;
+
+		// Play damage audio
+		PlayAudio ( damageAudio, false );
 
 		// Play the damage animation
 		animator.SetTrigger ( DAMAGE_ANIM_PARAMETER );
@@ -184,6 +210,9 @@ public class EnemyObject : CellObject
 			// Mark the enemy as dead
 			state = AnimState.DEATH;
 
+			// Play death audio
+			PlayAudio ( damageAudio, true );
+
 			// Play the death animation
 			animator.SetTrigger ( DEATH_ANIM_PARAMETER );
 		}
@@ -215,6 +244,9 @@ public class EnemyObject : CellObject
 	{
 		// Mark the enemy is attacking
 		state = AnimState.ATTACK;
+
+		// Play attack audio
+		PlayAudio ( attackAudio, false );
 
 		// Check for attack to the left
 		if ( directionX < 0 )
@@ -282,8 +314,18 @@ public class EnemyObject : CellObject
 		// Mark that the enemy is moving
 		state = AnimState.MOVE;
 
+		// Check for walking audio
+		if ( walkAudio != null )
+		{
+			// Play walking audio
+			PlayAudio ( walkAudio, true );
+		}
+
 		// Set the enemy to face the direction of movement
 		spriteRenderer.flipX = isFacingRight;
+		
+		// Update the order in layer
+		cellSprite.OrderInLayer ( cell );
 
 		// Get the data for the enemy's current cell
 		CellData currentCellData = board.GetCellData ( coordinates );
@@ -291,11 +333,11 @@ public class EnemyObject : CellObject
 		// Remove the enemy from its current cell
 		currentCellData.ContainedObject = null;
 
-		// Store the coordinates for the target cell
-		coordinates = cell;
-
 		// Assign the enemy to the target cell
 		targetCellData.ContainedObject = this;
+
+		// Store the coordinates for the target cell
+		coordinates = cell;
 
 		// Play the walk animation
 		animator.SetBool ( MOVE_ANIM_PARAMETER, true );
@@ -319,6 +361,9 @@ public class EnemyObject : CellObject
 			// Mark that the enemy is no longer moving
 			state = AnimState.IDLE;
 
+			// End audio
+			audioSource.Stop ( );
+
 			// End the walk animation
 			animator.SetBool ( MOVE_ANIM_PARAMETER, false );
 
@@ -334,6 +379,19 @@ public class EnemyObject : CellObject
 		isCurrentTurn = false;
 
 		// Tick the turn forward
-		mediator.Turn.Tick ( );
+	 	StartCoroutine ( mediator.Turn.Tick ( ) );
+	}
+
+	// PlayAudio is called to play a sound effect
+	private void PlayAudio ( AudioClip clip, bool isLooping )
+	{
+		// Set the audio clip
+		audioSource.clip = clip;
+
+		// Set whether or not the clip should loop
+		audioSource.loop = isLooping;
+
+		// Play the clip
+		audioSource.Play ( );
 	}
 }

@@ -1,9 +1,13 @@
 using System.Collections.Generic;
+using UnityEngine;
 
 public class TurnController
 {
 	// The index of the player's turn
 	private const int PLAYER_INDEX = -1;
+
+	// The amount of time to wait between enemy turns
+	private const float TURN_PAUSE = 0.25f;
 
 	// A delegate that takes an integer for the current turn as a parameter
 	public delegate void TickHandler ( int turn );
@@ -43,7 +47,7 @@ public class TurnController
 	private int turnIndex = PLAYER_INDEX;
 
 	// Tick is called to increment the current turn
-	public void Tick ( )
+	public System.Collections.IEnumerator Tick ( )
 	{
 		// Increase the index
 		turnIndex++;
@@ -100,6 +104,9 @@ public class TurnController
 		// Check if it is the enemies' turn
 		else if ( turnIndex > PLAYER_INDEX && turnIndex < Enemies.Count )
 		{
+			// Wait a brief pause
+			yield return new WaitForSeconds ( TURN_PAUSE );
+
 			// Begin the next enemy's turn
 			Enemies [ turnIndex ].TakeTurn ( );
 		}

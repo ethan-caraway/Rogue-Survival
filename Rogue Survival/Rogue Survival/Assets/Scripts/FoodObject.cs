@@ -2,6 +2,10 @@ using UnityEngine;
 
 public class FoodObject : CellObject
 {
+	// The audio clip for the sound effect of consuming this food
+	[SerializeField]
+	private AudioClip sfx;
+
 	[SerializeField]
 	private int healthGain;
 
@@ -16,6 +20,9 @@ public class FoodObject : CellObject
 
 		// Gain energy for the player
 		PlayerController.Stats.CurrentEnergy += energyGain;
+
+		// Play the sound effect
+		AudioController.Instance.PlaySFX ( sfx );
 
 		// Destroy the food
 		Destroy ( gameObject );

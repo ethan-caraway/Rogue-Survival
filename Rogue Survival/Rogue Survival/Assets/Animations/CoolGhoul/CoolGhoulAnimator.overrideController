@@ -1,0 +1,21 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!221 &22100000
+AnimatorOverrideController:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: CoolGhoulAnimator
+  m_Controller: {fileID: 9100000, guid: e5985ccc4c097c944a1a6a01048a2cb2, type: 2}
+  m_Clips:
+  - m_OriginalClip: {fileID: 7400000, guid: 70eef35ac0ef5584bb9db39da249a8a8, type: 2}
+    m_OverrideClip: {fileID: 7400000, guid: 7957be229a080054992155532a9f7014, type: 2}
+  - m_OriginalClip: {fileID: 7400000, guid: 539e8337f6466604c9ce3857cf87ab2c, type: 2}
+    m_OverrideClip: {fileID: 7400000, guid: 28cfafdc004495445b1f6d05f990422a, type: 2}
+  - m_OriginalClip: {fileID: 7400000, guid: d13d87c72081eef4d978ac98bac60be5, type: 2}
+    m_OverrideClip: {fileID: 7400000, guid: d263b1454e618e745bb19f711e55b79f, type: 2}
+  - m_OriginalClip: {fileID: 7400000, guid: 0265c9fee697e3d438f2219f9cfc9d0f, type: 2}
+    m_OverrideClip: {fileID: 7400000, guid: ccd154d19106bbe468d56659d7141162, type: 2}
+  - m_OriginalClip: {fileID: 7400000, guid: c881cb0f65ecae84a8d7f4850f65c816, type: 2}
+    m_OverrideClip: {fileID: 7400000, guid: bbd83fe2cc3bbb64095adb278bc131a3, type: 2}

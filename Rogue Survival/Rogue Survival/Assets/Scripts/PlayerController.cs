@@ -44,6 +44,26 @@ public class PlayerController : MonoBehaviour
 	[SerializeField]
 	private Animator animator;
 
+	// The AudioSource component
+	[SerializeField]
+	private AudioSource audioSource;
+
+	// The component for ordering sprite in the layer based on the position on the board
+	[SerializeField]
+	private CellSpriteOrderInLayer cellSprite;
+
+	// The audio clip for walking
+	[SerializeField]
+	private AudioClip walkAudio;
+
+	// The audio clip for attacking
+	[SerializeField]
+	private AudioClip attackAudio;
+
+	// The audio clip for taking damage
+	[SerializeField]
+	private AudioClip damageAudio;
+
 	// The speed at which the player moves
 	[SerializeField]
 	private float moveSpeed;
@@ -124,6 +144,9 @@ public class PlayerController : MonoBehaviour
 		// Mark the player is taking damage
 		state = AnimState.DAMAGE;
 
+		// Play damage audio
+		PlayAudio ( damageAudio, false );
+
 		// Play the damage animation
 		animator.SetTrigger ( DAMAGE_ANIM_PARAMETER );
 	}
@@ -159,7 +182,7 @@ public class PlayerController : MonoBehaviour
 		mediator.Turn.IsGameOver = true;
 
 		// End the turn
-		mediator.Turn.Tick ( );
+		StartCoroutine ( mediator.Turn.Tick ( ) );
 
 		// Delete the player
 		Destroy ( gameObject );
@@ -171,6 +194,9 @@ public class PlayerController : MonoBehaviour
 		// Store the cell coordinates
 		cellPosition = cell;
 
+		// Update the order in layer
+		cellSprite.OrderInLayer ( cell );
+
 		// Check for moving to the cell immediately
 		if ( isImmediate )
 		{
@@ -181,6 +207,9 @@ public class PlayerController : MonoBehaviour
 		{
 			// Set the player's state to moving
 			state = AnimState.MOVE;
+
+			// Play walking audio
+			PlayAudio ( walkAudio, true );
 
 			// Trigger the walk animation
 			animator.SetBool ( MOVE_ANIM_PARAMETER, true );
@@ -229,6 +258,9 @@ public class PlayerController : MonoBehaviour
 				// Mark that the player is attacking the cell object
 				state = AnimState.ATTACK;
 
+				// Play attack audio
+				PlayAudio ( attackAudio, false );
+
 				// Play the attack animation
 				animator.SetTrigger ( ATTACK_ANIM_PARAMETER );
 			}
@@ -249,6 +281,9 @@ public class PlayerController : MonoBehaviour
 		{
 			// Mark that the player is no longer moving
 			state = AnimState.IDLE;
+
+			// End audio
+			audioSource.Stop ( );
 
 			// End the walk animation
 			animator.SetBool ( MOVE_ANIM_PARAMETER, false );
@@ -300,6 +335,9 @@ public class PlayerController : MonoBehaviour
 			// Mark that the player is dying
 			state = AnimState.DEATH;
 
+			// Play death audio
+			PlayAudio ( damageAudio, true );
+
 			// Play the death animation
 			animator.SetTrigger ( DEATH_ANIM_PARAMETER );
 		}
@@ -315,7 +353,20 @@ public class PlayerController : MonoBehaviour
 		if ( state != AnimState.DEATH )
 		{
 			// Increment the turn
-			mediator.Turn.Tick ( );
+			StartCoroutine ( mediator.Turn.Tick ( ) );
 		}
+	}
+
+	// PlayAudio is called to play a sound effect
+	private void PlayAudio ( AudioClip clip, bool isLooping )
+	{
+		// Set the audio clip
+		audioSource.clip = clip;
+
+		// Set whether or not the clip should loop
+		audioSource.loop = isLooping;
+
+		// Play the clip
+		audioSource.Play ( );
 	}
 }

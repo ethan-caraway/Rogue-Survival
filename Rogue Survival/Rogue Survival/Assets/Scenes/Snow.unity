@@ -219,12 +219,14 @@ MonoBehaviour:
   - {fileID: 4420582160078355314, guid: 521d78809e57bb94fa7cd9fbe84966ca, type: 3}
   obstaclePrefabs:
   - {fileID: 1292778943058864447, guid: eb8980df7e56bbc4e9378b7b7c070f6b, type: 3}
-  enemyPrefabs: []
+  enemyPrefabs:
+  - {fileID: 6670501189987480837, guid: d9cb2eb64ef0435458cfa4017e9f09d0, type: 3}
+  - {fileID: 5209709000447121309, guid: 431013fd61a9e364ba4b02db4b7c9936, type: 3}
   foodCount: 1
   minObstacleCount: 4
   maxObstacleCount: 10
-  minEnemyCount: 0
-  maxEnemyCount: 0
+  minEnemyCount: 1
+  maxEnemyCount: 4
 --- !u!1 &519420028
 GameObject:
   m_ObjectHideFlags: 0
@@ -575,6 +577,63 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9208bf00985c2d241b6d9e8cbb2db2ee, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerController
+--- !u!1001 &1051848796
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 798553758422071405, guid: 90957202a77239b42b5d3c6481368b1d, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 798553758422071405, guid: 90957202a77239b42b5d3c6481368b1d, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 798553758422071405, guid: 90957202a77239b42b5d3c6481368b1d, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 798553758422071405, guid: 90957202a77239b42b5d3c6481368b1d, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 798553758422071405, guid: 90957202a77239b42b5d3c6481368b1d, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 798553758422071405, guid: 90957202a77239b42b5d3c6481368b1d, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 798553758422071405, guid: 90957202a77239b42b5d3c6481368b1d, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 798553758422071405, guid: 90957202a77239b42b5d3c6481368b1d, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 798553758422071405, guid: 90957202a77239b42b5d3c6481368b1d, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 798553758422071405, guid: 90957202a77239b42b5d3c6481368b1d, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1463107762876490067, guid: 90957202a77239b42b5d3c6481368b1d, type: 3}
+      propertyPath: m_Name
+      value: MusicController
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 90957202a77239b42b5d3c6481368b1d, type: 3}
 --- !u!1 &1118265245
 GameObject:
   m_ObjectHideFlags: 0
@@ -1278,6 +1337,7 @@ SceneRoots:
   m_ObjectHideFlags: 0
   m_Roots:
   - {fileID: 976700064}
+  - {fileID: 1051848796}
   - {fileID: 519420032}
   - {fileID: 619394802}
   - {fileID: 449649551}
