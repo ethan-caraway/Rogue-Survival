@@ -20,6 +20,12 @@ public class PlayerData
 
 		// Set the defense stat
 		Defense = defense;
+
+		// Reset the game stats
+		FoodCount = 0;
+		KillCount = 0;
+		ObstaclesDestroyed = 0;
+		DistanceTraveled = 0;
 	}
 
 	// The current amount of health the player has
@@ -69,6 +75,18 @@ public class PlayerData
 		get;
 		private set;
 	}
+
+	// The amount of food items consumed by the player this run
+	public int FoodCount;
+
+	// The amount of enemies killed by the player this run
+	public int KillCount;
+
+	// The amount of obstacles destroyed by the player this run
+	public int ObstaclesDestroyed;
+
+	// The amount of 
+	public int DistanceTraveled;
 
 	// ModifyEnergy is used to modify the player's current max energy stat
 	public void ModifyEnergy ( int energyDelta )

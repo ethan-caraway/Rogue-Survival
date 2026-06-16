@@ -21,6 +21,9 @@ public class FoodObject : CellObject
 		// Gain energy for the player
 		PlayerController.Stats.CurrentEnergy += energyGain;
 
+		// Increment stats
+		PlayerController.Stats.FoodCount++;
+
 		// Play the sound effect
 		AudioController.Instance.PlaySFX ( sfx );
 

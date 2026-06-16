@@ -52,6 +52,10 @@ public class PlayerController : MonoBehaviour
 	[SerializeField]
 	private CellSpriteOrderInLayer cellSprite;
 
+	// The component for creating UI splashes
+	[SerializeField]
+	private PlayerSplashController splashController;
+
 	// The audio clip for walking
 	[SerializeField]
 	private AudioClip walkAudio;
@@ -134,11 +138,17 @@ public class PlayerController : MonoBehaviour
 	// TakeDamage is called when the player is attacked by an enemy
 	public void TakeDamage ( int damage )
 	{
+		// Display defense splash
+		splashController.CreateDefenseSplash ( Stats.Defense, 0f );
+
 		// Check if damage is greater than defense
 		if ( damage > Stats.Defense )
 		{
 			// Subtract damage
 			Stats.CurrentHealth -= damage - Stats.Defense;
+
+			// Display damage splash
+			splashController.CreateHealthSplash ( ( damage - Stats.Defense ) * -1, 0.25f );
 		}
 
 		// Mark the player is taking damage
@@ -279,6 +289,9 @@ public class PlayerController : MonoBehaviour
 		// Check if the player has reached the cell
 		if ( transform.position == targetPosition )
 		{
+			// Increment stat
+			Stats.DistanceTraveled++;
+
 			// Mark that the player is no longer moving
 			state = AnimState.IDLE;
 
@@ -317,6 +330,9 @@ public class PlayerController : MonoBehaviour
 
 			// Decrement the player's current health
 			Stats.CurrentHealth--;
+
+			// Display damage splash
+			splashController.CreateHealthSplash ( -1, 0f );
 		}
 
 		// Ensure the player's current health is within the correct range

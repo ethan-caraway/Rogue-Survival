@@ -46,6 +46,9 @@ public class ObstacleObject : CellObject
 		// Check if the obstacle is destroyed
 		if ( currentHealth <= 0 )
 		{
+			// Increment stat
+			PlayerController.Stats.ObstaclesDestroyed++;
+
 			// Reset the board to the original tile
 			board.SetCellTile ( coordinates, originalTile );
 

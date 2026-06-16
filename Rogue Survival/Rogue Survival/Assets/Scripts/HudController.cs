@@ -7,6 +7,9 @@ public class HudController : MonoBehaviour
 	// The name of the first level scene
 	private const string URBAN_SCENE = "Urban";
 
+	// The name of the main menu scene
+	private const string MAIN_MENU_SCENE = "MainMenu";
+
 	// The mediator for the game
 	[SerializeField]
 	private GameMediator mediator;
@@ -51,12 +54,29 @@ public class HudController : MonoBehaviour
 	[SerializeField]
 	private GameObject retryButton;
 
-	// The text element for display the game summary in the game over menu
+	// The text element for displaying the game summary in the game over menu
 	[SerializeField]
 	private TMP_Text summaryText;
 
+	// The text element for displaying the distance traveled stat
 	[SerializeField]
-	private Color32 speedColor;
+	private TMP_Text distanceStatText;
+
+	// The text element for displaying the food consumed stat
+	[SerializeField]
+	private TMP_Text foodStatText;
+
+	// The text element for displaying the enemies killed stat
+	[SerializeField]
+	private TMP_Text killStatText;
+
+	// The text element for displaying the obstacles destroyed stat
+	[SerializeField]
+	private TMP_Text obstacleStatText;
+
+	// The color associated with the energy stat
+	[SerializeField]
+	private Color32 energyColor;
 
 	// Init is called to initialize the HUD
 	public void Init ( )
@@ -113,6 +133,12 @@ public class HudController : MonoBehaviour
 			// Display the summary
 			summaryText.text = $"You survived {GameMediator.CurrentLevel} day";
 		}
+
+		// Display the player stats for the run
+		distanceStatText.text = $"{PlayerController.Stats.DistanceTraveled}m";
+		foodStatText.text = PlayerController.Stats.FoodCount.ToString ( );
+		killStatText.text = PlayerController.Stats.KillCount.ToString ( );
+		obstacleStatText.text = PlayerController.Stats.ObstaclesDestroyed.ToString ( );
 	}
 
 	// Retry is called to restart a run of the game
@@ -123,6 +149,16 @@ public class HudController : MonoBehaviour
 
 		// Reload the first level
 		SceneManager.LoadScene ( URBAN_SCENE );
+	}
+
+	// MainMenu is called to load the main menu of the game
+	public void MainMenu ( )
+	{
+		// Clear the player data
+		PlayerController.Stats = null;
+
+		// Load the main menu
+		SceneManager.LoadScene ( MAIN_MENU_SCENE );
 	}
 
 	// UpdateStats is called to update the stats displayed in the HUD
@@ -138,7 +174,7 @@ public class HudController : MonoBehaviour
 		if ( PlayerController.Stats.CurrentEnergy > PlayerController.Stats.MaxEnergy )
 		{
 			// Make current energy green
-			currentSpeedColor = $"#{ColorUtility.ToHtmlStringRGB ( speedColor )}";
+			currentSpeedColor = $"#{ColorUtility.ToHtmlStringRGB ( energyColor )}";
 		}
 
 		// Get the max energy color

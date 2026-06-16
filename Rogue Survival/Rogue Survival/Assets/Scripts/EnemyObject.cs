@@ -229,6 +229,9 @@ public class EnemyObject : CellObject
 		// Remove the enemy from the board
 		mediator.Turn.Enemies.Remove ( this );
 
+		// Increment stat
+		PlayerController.Stats.KillCount++;
+
 		// Check for current turn
 		if ( isCurrentTurn )
 		{
