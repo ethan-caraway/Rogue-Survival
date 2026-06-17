@@ -1,0 +1,21 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!221 &22100000
+AnimatorOverrideController:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: HikerAnimator
+  m_Controller: {fileID: 9100000, guid: e5985ccc4c097c944a1a6a01048a2cb2, type: 2}
+  m_Clips:
+  - m_OriginalClip: {fileID: 7400000, guid: 0265c9fee697e3d438f2219f9cfc9d0f, type: 2}
+    m_OverrideClip: {fileID: 7400000, guid: bb4480414800ecb4684b9b6d5f97e48f, type: 2}
+  - m_OriginalClip: {fileID: 7400000, guid: 70eef35ac0ef5584bb9db39da249a8a8, type: 2}
+    m_OverrideClip: {fileID: 7400000, guid: 6d3f889cab1fa3049af276bb1729dcee, type: 2}
+  - m_OriginalClip: {fileID: 7400000, guid: 539e8337f6466604c9ce3857cf87ab2c, type: 2}
+    m_OverrideClip: {fileID: 7400000, guid: e0046cd389ed20f419ad8ad95d34f0c2, type: 2}
+  - m_OriginalClip: {fileID: 7400000, guid: d13d87c72081eef4d978ac98bac60be5, type: 2}
+    m_OverrideClip: {fileID: 7400000, guid: 9bb6c005d239cf545904f29bff2011d5, type: 2}
+  - m_OriginalClip: {fileID: 7400000, guid: c881cb0f65ecae84a8d7f4850f65c816, type: 2}
+    m_OverrideClip: {fileID: 7400000, guid: 1f796365605bc384dba1aa4499bcfed1, type: 2}
