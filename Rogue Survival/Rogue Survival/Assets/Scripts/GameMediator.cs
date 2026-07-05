@@ -24,6 +24,13 @@ public class GameMediator : MonoBehaviour
 	[SerializeField]
 	private HudController hud;
 
+	// The data for the default character
+	[SerializeField]
+	private CharacterScriptableObject defaultCharacterData;
+
+	// The data for the currently selected character
+	public static CharacterScriptableObject CharacterData;
+
 	// The current level that the player is on
 	public static int CurrentLevel
 	{
@@ -69,6 +76,12 @@ public class GameMediator : MonoBehaviour
 		// Mark the game as running
 		IsGameRunning = true;
 
+		// Check for selected character
+		if ( CharacterData == null )
+		{
+			CharacterData = defaultCharacterData;
+		}
+
 		// Check for player stats
 		if ( PlayerController.Stats == null )
 		{
@@ -86,7 +99,7 @@ public class GameMediator : MonoBehaviour
 	public void ResetRun ( )
 	{
 		// Set default player stats
-		PlayerController.Stats = new PlayerData ( 50, 3, 10, 5 );
+		PlayerController.Stats = new PlayerData ( CharacterData.Health, CharacterData.Energy, CharacterData.Attack, CharacterData.Defense );
 
 		// Set the current level
 		CurrentLevel = 0;

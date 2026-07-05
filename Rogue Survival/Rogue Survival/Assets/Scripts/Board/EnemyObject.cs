@@ -226,9 +226,6 @@ public class EnemyObject : CellObject
 	// OnDeathComplete is called when the death animation is completed
 	public void OnDeathComplete ( )
 	{
-		// Remove the enemy from the board
-		mediator.Turn.Enemies.Remove ( this );
-
 		// Increment stat
 		PlayerController.Stats.KillCount++;
 

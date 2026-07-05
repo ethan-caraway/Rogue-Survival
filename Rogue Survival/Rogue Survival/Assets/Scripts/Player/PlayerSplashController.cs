@@ -4,6 +4,7 @@ using UnityEngine;
 
 public class PlayerSplashController : MonoBehaviour
 {
+	// The target Y position the splash animation should move toward
 	private const float TARGET_POSITION_Y = 50f;
 
 	// The duration of the splash animation

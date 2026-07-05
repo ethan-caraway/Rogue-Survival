@@ -51,8 +51,25 @@ public class TurnController
 	{
 		// Increase the index
 		turnIndex++;
-
+		
 		// Check if any enemies still need to move
+		if ( turnIndex > PLAYER_INDEX && Enemies.Count > 0 )
+		{
+			// Check each remaining enemy
+			while ( turnIndex < Enemies.Count )
+			{
+				// Check if the enemy still exists
+				if ( Enemies [ turnIndex ] != null )
+				{
+					break;
+				}
+
+				// Increment to the next enemy
+				turnIndex++;
+			}
+		}
+
+		// Check if all enemies have moved
 		if ( turnIndex >= Enemies.Count )
 		{
 			// Reset the turn index to start with the player
@@ -102,13 +119,16 @@ public class TurnController
 			}
 		}
 		// Check if it is the enemies' turn
-		else if ( turnIndex > PLAYER_INDEX && turnIndex < Enemies.Count )
+		else if ( turnIndex > PLAYER_INDEX && turnIndex < Enemies.Count && Enemies [ turnIndex ] != null )
 		{
 			// Wait a brief pause
 			yield return new WaitForSeconds ( TURN_PAUSE );
 
 			// Begin the next enemy's turn
-			Enemies [ turnIndex ].TakeTurn ( );
+			if ( Enemies [ turnIndex ] != null )
+			{
+				Enemies [ turnIndex ].TakeTurn ( );
+			}
 		}
 	}
 }

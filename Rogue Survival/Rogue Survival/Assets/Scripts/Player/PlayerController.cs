@@ -128,6 +128,9 @@ public class PlayerController : MonoBehaviour
 	// Spawn is called to position the player initially on the board
 	public void Spawn ( BoardController boardController, Vector2Int cell )
 	{
+		// Display the selected character
+		animator.runtimeAnimatorController = GameMediator.CharacterData.CharacterAnimator;
+
 		// Store the reference to the board
 		board = boardController;
 

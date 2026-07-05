@@ -498,6 +498,7 @@ MonoBehaviour:
   board: {fileID: 449649552}
   player: {fileID: 2128236186}
   hud: {fileID: 1118265250}
+  defaultCharacterData: {fileID: 11400000, guid: b9859fada56140e47adfe239feb3b76d, type: 2}
 --- !u!4 &976700064
 Transform:
   m_ObjectHideFlags: 0
@@ -1039,6 +1040,34 @@ PrefabInstance:
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value: 
       objectReference: {fileID: 1118265250}
+    - target: {fileID: 3867766745539528607, guid: 312ea8c223acb8d4e837a2b073a62016, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 3867766745539528607, guid: 312ea8c223acb8d4e837a2b073a62016, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Mode
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 3867766745539528607, guid: 312ea8c223acb8d4e837a2b073a62016, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 1118265250}
+    - target: {fileID: 3867766745539528607, guid: 312ea8c223acb8d4e837a2b073a62016, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_CallState
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 3867766745539528607, guid: 312ea8c223acb8d4e837a2b073a62016, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: ChangeCharacter
+      objectReference: {fileID: 0}
+    - target: {fileID: 3867766745539528607, guid: 312ea8c223acb8d4e837a2b073a62016, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
+      value: HudController, Assembly-CSharp
+      objectReference: {fileID: 0}
+    - target: {fileID: 3867766745539528607, guid: 312ea8c223acb8d4e837a2b073a62016, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgumentAssemblyTypeName
+      value: UnityEngine.Object, UnityEngine
+      objectReference: {fileID: 0}
     - target: {fileID: 8751167699865515149, guid: 312ea8c223acb8d4e837a2b073a62016, type: 3}
       propertyPath: m_Pivot.x
       value: 0.5

@@ -10,6 +10,9 @@ public class HudController : MonoBehaviour
 	// The name of the main menu scene
 	private const string MAIN_MENU_SCENE = "MainMenu";
 
+	// The name of the character select scene
+	private const string CHARACTER_SELECT_SCENE = "CharacterSelect";
+
 	// The mediator for the game
 	[SerializeField]
 	private GameMediator mediator;
@@ -149,6 +152,16 @@ public class HudController : MonoBehaviour
 
 		// Reload the first level
 		SceneManager.LoadScene ( URBAN_SCENE );
+	}
+
+	// ChangeCharacter is called to load the character select menu of the game
+	public void ChangeCharacter ( )
+	{
+		// Clear the player data
+		PlayerController.Stats = null;
+
+		// Load the main menu
+		SceneManager.LoadScene ( CHARACTER_SELECT_SCENE );
 	}
 
 	// MainMenu is called to load the main menu of the game

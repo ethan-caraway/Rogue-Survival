@@ -9,6 +9,9 @@ EditorBuildSettings:
     path: Assets/Scenes/MainMenu.unity
     guid: 4059d5c3069e3b440966af22dbbfcef1
   - enabled: 1
+    path: Assets/Scenes/CharacterSelect.unity
+    guid: b027e543b01fb2046ae8454744106fb0
+  - enabled: 1
     path: Assets/Scenes/Urban.unity
     guid: 961e9429e4d335247a4a264631d13201
   - enabled: 1
