@@ -1,2 +1,2 @@
 # Rogue-Survival
-The Rogue Survival project for Outcome School's Game Development 1 course
+This is a completed sample Rogue Survival project for Outcome School students to reference
