@@ -379,7 +379,7 @@ public class EnemyObject : CellObject
 		isCurrentTurn = false;
 
 		// Tick the turn forward
-	 	StartCoroutine ( mediator.Turn.Tick ( ) );
+	 	mediator.Tick ( );
 	}
 
 	// PlayAudio is called to play a sound effect

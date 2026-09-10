@@ -171,6 +171,14 @@ public class GameMediator : MonoBehaviour
 		}
 	}
 
+	// Tick is called to tick the turn coroutine forward. 
+	public void Tick ( )
+	{
+		// Trigger the coroutine for the tick
+		// This is necessary since the player and enemies can be destroyed. When the game object that starts a coroutine is destroyed, the coroutine is destroyed along with it
+		StartCoroutine ( Turn.Tick ( ) );
+	}
+
 	// EndGame is called to end the game
 	private void EndGame ( )
 	{

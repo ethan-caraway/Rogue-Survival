@@ -195,7 +195,7 @@ public class PlayerController : MonoBehaviour
 		mediator.Turn.IsGameOver = true;
 
 		// End the turn
-		StartCoroutine ( mediator.Turn.Tick ( ) );
+		mediator.Tick ( );
 
 		// Delete the player
 		Destroy ( gameObject );
@@ -372,7 +372,7 @@ public class PlayerController : MonoBehaviour
 		if ( state != AnimState.DEATH )
 		{
 			// Increment the turn
-			StartCoroutine ( mediator.Turn.Tick ( ) );
+			mediator.Tick ( );
 		}
 	}
 
